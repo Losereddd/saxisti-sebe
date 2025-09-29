@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>5 навичок, які рятують життя</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,#071226 0%, #071a2e 100%); color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+    .container{max-width:900px;margin:36px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .logo svg{width:44px;height:44px}
+    h1{margin:0;font-size:1.3rem}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:700px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .card h3{margin:6px 0 8px}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    .rules li{margin:8px 0;padding-left:6px}
+
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .btn{background:var(--accent);color:#042028;padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .exercise{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:18px}
+    .timer{font-size:2.6rem;font-weight:700}
+    .hint{color:var(--muted)}
+
+    .pocket{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .pocket .tip{background:var(--glass);padding:10px;border-radius:8px;min-width:180px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+
+    /* printable styles */
+    @media print{body{background:white;color:black} .card{border:1px solid #ddd;box-shadow:none} .logo{display:none} .actions, footer{display:none}}
+
+    /* Скрываем все лишние кнопки и блоки для презентации */
+    #printTips, #showCards, #copySummary, #pocket, #share-title, #printCard, #downloadTxt {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M12 2c1.7 2 4 3 6 3s4-1 4-1-1 3-1 6c0 6-6 11-11 11S2 16 2 10C2 6 3 3 3 3s3 1 5 1 4-2 4-2z" fill="white" opacity="0.09" />
+          <path d="M7 13c1-2 5-3 8-5" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>5 навичок, які рятують життя — швидко, коли часу обмаль</h1>
+        <p class="lead">Коротко, зрозуміло і для реального життя. Вчи ці кроки — вони можуть врятувати.</p>
+      </div>
+    </header>
+
+    <main class="grid" role="main">
+      <section class="card" aria-labelledby="rule-title">
+        <h2 id="rule-title">Коротко про головне</h2>
+        <p class="muted">Стислі правила для пам'яті — щоб діяти швидко й без паніки.</p>
+        <ol class="rules" style="margin:10px 0 0">
+          <li><strong>Зупинись — Оглянься — Дій (3 секунди)</strong> — дихай, оглянься, обери одне діло.</li>
+          <li><strong>Далі від загрози — Ближче до виходу — За укриття</strong> — подумай про ці три точки.</li>
+          <li><strong>Зник голос?</strong> — стукай ногами або щось кинь, щоб привернути увагу.</li>
+          <li><strong>Міні-сигнали:</strong> ліхтарик, стук, ритм — працюють краще за слова.</li>
+          <li><strong>Не геройствуй:</strong> твоє життя важливіше за речі чи демонстрацію сміливості.</li>
+        </ol>
+      </section>
+
+      <section class="card exercise" aria-labelledby="exercise-title">
+        <h2 id="exercise-title">Вправа: знайди вихід за 5 секунд</h2>
+        <p class="muted">Тренуй увагу — це допомагає уникнути паніки в реальності.</p>
+        <div class="timer" id="timer">5</div>
+        <div class="hint" id="hint">Глянь навколо та визначи один вихід і одне укриття</div>
+        <div class="actions">
+          <button class="btn" id="start">Почати</button>
+          <button class="btn ghost" id="skip">Пропустити</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="why-title">
+        <h2 id="why-title">Чому це працює</h2>
+        <p class="muted">Коротко про науку: паніка блокує мислення. Тренуючи короткі алгоритми (3 сек.), ви даєте мозку просту інструкцію, і він виконає її швидше, ніж хаотична реакція.</p>
+
+        <h3>Швидкі поради для школи</h3>
+        <ul style="margin:8px 0 0">
+          <li>Коли заходиш у нову кімнату — за 5 секунд запам'ятай вихід і укриття.</li>
+          <li>Тримай телефон зарядженим — ліхтарик може врятувати в темряві.</li>
+          <li>Вчіться робити прості сигнали з друзями (три удари/три мігання).</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      Цей сайт — швидкий посібник для учнів. Мета: навчити простим діям, які допомагають зберегти спокій у складній ситуації.
+    </footer>
+  </div>
+
+  <script>
+    // Вправа: таймер 5..0
+    let timerId = null;
+    document.getElementById('start').addEventListener('click', ()=>{
+      clearInterval(timerId);
+      let t = 5; const el = document.getElementById('timer'); el.textContent = t; document.getElementById('hint').textContent = 'Глянь навколо — починаємо!';
+      timerId = setInterval(()=>{
+        t--; el.textContent = t;
+        if(t<=0){
+          clearInterval(timerId);
+          el.textContent = 'Готово!';
+          document.getElementById('hint').textContent = 'Чи знайшли ви вихід і укриття? Обміняйтесь словами з сусідом.';
+        }
+      },1000);
+    });
+    document.getElementById('skip').addEventListener('click', ()=>{
+      clearInterval(timerId);
+      document.getElementById('timer').textContent = '—';
+      document.getElementById('hint').textContent = 'Пропущено';
+    });
+  </script>
+</body>
+</html>
